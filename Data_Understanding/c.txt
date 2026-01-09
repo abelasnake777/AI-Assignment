@@ -1,0 +1,141 @@
+1. Feature Distributions
+1.1 Histograms (Numerical Features)
+
+Histograms were plotted using Python for all numerical features to visualize their distributions and ranges.
+
+(Add statement like: “Histograms for numerical features were generated using Python matplotlib.”)
+
+What was observed
+
+Very wide ranges
+
+Estimated Property damage (0 → 32,000,000)
+
+Veh Year of Service (0 → 1110)
+
+Location Easting / Northing (millions range)
+
+Highly skewed distributions
+
+Driver age (skewness = 2.87)
+
+Driver experience (3.66)
+
+Veh Year of Service (46.18)
+
+Estimated Property damage (185.00)
+
+Injury counts (fatal, severe, minor)
+
+Strange spikes
+
+Excess zeros in injury counts
+
+Unnatural spikes caused by data entry errors (e.g., age = 5000)
+
+Proposed Preprocessing Solutions
+
+Apply scaling (StandardScaler or RobustScaler) for wide-range features
+
+Apply log normalization (log1p) for highly skewed features
+
+Investigate and clean spikes caused by unrealistic values
+
+1.2 Boxplots (Outlier Detection)
+
+Boxplots were plotted using Python to visually identify outliers in numerical features.
+
+(Add statement like: “Boxplots were generated using Python to visualize outliers.”)
+
+What was observed
+
+Many points lie far outside the whiskers, indicating anomalies
+
+Extremely large values in:
+
+Driver age
+
+Vehicle year of service
+
+Victim ages
+
+Estimated property damage
+
+Proposed Preprocessing Solutions
+
+Do not aggressively remove outliers
+
+Prefer:
+
+RobustScaler (median + IQR based)
+
+Winsorization (capping at 1st and 99th percentile)
+
+Replace impossible values with NaN then impute
+
+2. Feature Relationships
+2.1 Correlation Analysis
+
+A correlation matrix was computed and visualized using Python for numerical features.
+
+(Add statement like: “Correlation matrix heatmap was generated using Python.”)
+
+What was observed
+
+No highly correlated feature pairs (|correlation| > 0.7)
+
+→ Low multicollinearity
+
+Moderate correlations with severity-related targets
+
+Number of involved vehicles
+
+Injury counts
+
+Victim ages
+
+Interpretation
+
+No redundant numerical features need to be removed
+
+Features related to injury counts and vehicle involvement are informative
+
+Proposed Preprocessing Solutions
+
+Keep all numerical features
+
+No dimensionality reduction required
+
+Neural network can learn non-linear relationships
+
+2.2 Scatter Plots (Feature vs Feature / Feature vs Target)
+
+Scatter plots were plotted using Python to visualize relationships and class separation.
+
+(Add statement like: “Scatter plots were generated using Python to analyze feature relationships.”)
+
+What was observed
+
+Classes (Minor, PDO, Serious) overlap significantly
+
+Serious accidents cluster in:
+
+Higher damage
+
+Higher injury counts
+
+More vehicles involved
+
+No clear linear separation between classes
+
+Interpretation
+
+Relationships are non-linear
+
+Simple linear models may not perform well
+
+Proposed Preprocessing Solutions
+
+Use neural networks to model non-linear patterns
+
+Scale and normalize inputs for stable NN training

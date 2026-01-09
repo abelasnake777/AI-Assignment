@@ -1,0 +1,77 @@
+3) Model Design
+Neural Network Architecture
+For this 3-class classification task (predicting Accident Type: Minor, PDO, Serious), the following neural network architecture was designed using TensorFlow/Keras:
+Main Model Architecture
+
+Input Layer: 369 features (after one-hot encoding and feature engineering)
+Hidden Layer 1: Dense(256, activation='relu') → BatchNormalization → Dropout(0.3)
+Hidden Layer 2: Dense(128, activation='relu') → BatchNormalization → Dropout(0.3)
+Hidden Layer 3: Dense(64, activation='relu') → BatchNormalization → Dropout(0.2)
+Hidden Layer 4: Dense(32, activation='relu') → BatchNormalization → Dropout(0.2)
+Output Layer: Dense(3, activation='softmax')
+
+Total Trainable Parameters: 139,011
+Justification of Design Choices
+
+Number of Hidden Layers (4):
+The dataset has high dimensionality (~369 features after encoding), non-linear relationships (observed in scatter plots), and complex interactions between factors (e.g., driver behavior, road conditions, time of day). A moderately deep network with 4 hidden layers allows the model to learn hierarchical feature representations while avoiding excessive complexity that could lead to overfitting on 60,000 samples.
+Number of Neurons (256 → 128 → 64 → 32):
+A funnel-shaped architecture (progressively decreasing neurons) is used to gradually compress information and extract higher-level abstractions. Starting with 256 neurons provides sufficient capacity to capture patterns from the high-dimensional input. Halving (approximately) at each layer reduces parameters efficiently while retaining expressive power. The final 32-neuron layer acts as a compact bottleneck before classification.
+Activation Functions:
+ReLU in hidden layers: Introduces non-linearity, computationally efficient, mitigates vanishing gradient problem — ideal for deep networks.
+Softmax in output layer: Required for multi-class classification to produce probability distribution over 3 classes.
+
+Batch Normalization:
+Applied after each dense layer to normalize activations, accelerate training, reduce internal covariate shift, and provide mild regularization effect.
+Dropout (0.3 → 0.2):
+Prevents overfitting, especially important given class imbalance and potential noise in crash data. Higher dropout early (0.3) regularizes wider layers; lower later (0.2) preserves learned features in narrower layers.
+Output Configuration (3 neurons + Softmax):
+Exactly matches the 3 target classes (Minor, PDO, Serious). Softmax ensures outputs sum to 1 and are interpretable as probabilities.
+
+Model Comparison (Complexity vs. Potential Performance)
+Three architectures were defined and compared by parameter count:
+
+Model,Layers (Dense),Parameters,Expected Behavior
+Simple,128 → 64 → 32,"55,811","Faster training, lower risk of overfitting"
+Main,256 → 128 → 64 → 32,"139,971",Balanced capacity and generalization
+Deep,512 → 256 → 128 → 64 → 32,"368,547","Higher capacity, higher risk of overfitting"
+
+The main model (139,971 params) was selected as the best trade-off between model capacity and computational feasibility.
+
+Text-Based Architecture Diagram
+
+    INPUT LAYER: 369 features
+           │
+    ┌──────▼──────┐
+    │ Dense 256   │
+    │ ReLU        │
+    │ BatchNorm   │
+    │ Dropout 0.3 │
+    └──────┬──────┘
+           │
+    ┌──────▼──────┐
+    │ Dense 128   │
+    │ ReLU        │
+    │ BatchNorm   │
+    │ Dropout 0.3 │
+    └──────┬──────┘
+           │
+    ┌──────▼──────┐
+    │ Dense 64    │
+    │ ReLU        │
+    │ BatchNorm   │
+    │ Dropout 0.2 │
+    └──────┬──────┘
+           │
+    ┌──────▼──────┐
+    │ Dense 32    │
+    │ ReLU        │
+    │ BatchNorm   │
+    │ Dropout 0.2 │
+    └──────┬──────┘
+           │
+    ┌──────▼────────┐
+    │ Dense 3       │
+    │ Softmax       │
+    └───────────────┘
+         3 Classes

@@ -1,0 +1,173 @@
+							 Preprocessing(Data Cleaning)
+							
+*) used one-hot encoding for categorical feature to numerical feature since neural network only uses numeric data.
+							
+							
+							
+							
+							
+							
+							Model(Neural Network) Design
+							
+
+A) Network structure
+- Sequential network:- is the simplest and most basic structure. Layers are stacked one after another → data flows strictly from input to output 
+                       with no loops or skips. ==> we use this network structure.
+- Dense Networks (DenseNet) :- Each layer connects to every later layer (dense connectivity)
+
+
+B) Layers Structure(total 6 layer)
+1) Input layer(Only 1 layer):
+	- Size: 308 neurons (one for each feature in the preprocessed crash dataset, like vehicle speed, weather, etc.).
+	- This is the starting point. It doesn't "process" like hidden layers; it just receives the raw data.
+2) Hidden layer(4 layer)
+	- These are the "brain" of the network, where learning happens.
+	- Layer 1: 256 neurons (takes input from the 308 input neurons).
+	- Layer 2: 128 neurons (takes output from the previous 256).
+	- Layer 3: 64 neurons (from previous 128).
+	- Layer 4: 32 neurons (from previous 64).
+	* Why decreasing sizes? It compresses information, like summarizing a long story into key points. This helps focus on important patterns 
+	  without overwhelming the model.
+3) Output layer(only 1 layer)
+	- The ending point. Size: 3 neurons (one for each class: Minor, PDO, Serious).
+	- Role: Takes the processed data from the last hidden layer (32 neurons) and outputs probabilities 
+	  (e.g., 80% Minor, 15% PDO, 5% Serious) using softmax activation.
+	  
+	  
+C) Training Parameter
+* Training parameter are two types
+* Every neuron (whether in hidden layers or output) works like this:
+	- It receives multiple inputs (e.g., from previous layer's neurons or raw features).
+	- Each input is multiplied by a weight (a number that says how important that input is).
+	- All these weighted inputs are added together.
+	- Then, a bias (another number) is added — this acts like a "shift" or baseline.
+	- Finally, the sum goes through an activation function (like ReLU or softmax) to produce the neuron's output.
+1) Weight:- How much each input matters (multipliers on connections).
+2) Bias:- a learnable constant number added to the weighted sum of inputs in every neuron (except usually the input layer).
+       :- The bias acts like an "offset" or shift. It allows the neuron to produce output even if all inputs are zero, making 
+          the model more flexible.
+          
+         
+D) Learning method
+1) Back propagation:
+	- It calculates how much each weight and bias contributed to the error (loss), then adjusts(by the Adams optimizer) them to reduce that error.
+	- This repeats for many batches and epochs until the loss drops (rapid convergence in 3rd epochs). 
+2) Adams optimizer:
+	- After backpropagation gives gradients, an optimizer decides how much to change each weight and bias.
+	
+	
+E) Additional Techniques
+* Overfitting:- occurs when a model learns the training data too well — including noise and quirks — but performs poorly on new, unseen data.
+* Mini-Batch:- A mini-batch (often just called a "batch") is a small subset of the full training dataset used to update the neural network's 
+               weights during one step of training.
+* Each training step:
+	- Take one mini-batch.
+	- Forward pass: Compute predictions and loss.
+	- Backward pass: Compute gradients.
+	- Update weights.
+	- Then move to the next mini-batch. One full pass through all mini-batches = one epoch.
+1) Batch Normalization:
+	- a technique introduced in 2015 to accelerate and stabilize the training of deep neural networks.
+	- For each mini-batch during training:
+		- Compute the mean (μ) and variance (σ²) of the activations in that batch.
+		- Normalize the activations
+		- Scale and shift with learnable parameters γ (scale) and β (shift)
+2) Dropout: 
+	- a regularization(preventing overfitting) technique introduced in 2015 to prevent overfitting in neural networks.
+	- Randomly "drop" a fraction of neurons (with probability p, e.g., 0.5) in a layer.
+
+
+F) Activation function:
+* What is activation function? Inputs come in (from features or previous layer). Multiplied by weights → added up (weighted sum).
+Bias (constant) added. Then: Activation function is applied to this total → produces the neuron's final output.
+1) ReLU:
+	- Activation function for hidden layers.
+	- ReLU is the default/standard for hidden layers in most modern networks (including Keras/TensorFlow sequentials like yours).
+2) Softmax:
+	- Activation function for Output layers.
+	- Dense output layer: 3 neurons with softmax activation.
+	- Perfect for multi-class problems
+
+
+G) Rapid convergence
+	- Rapid convergence means that the model reaches its best (or near-best) performance in very few training epochs.
+	- In our case it's 2 epochs.
+
+
+
+
+
+						Training & Optimization
+						
+* What .h5  extension:
+	- a saved neural network model, not raw training data.
+	- A versatile, efficient binary format for storing large, complex, and structured data (like multidimensional arrays).
+A) Loss function:
+	- measures how wrong the model's predictions are compared to the true labels.
+	- Using mainly Confusion matrix
+B) Categorical Cross-Entropy
+	- This is a specific loss function commonly used for multi-class classification problems
+C) Early Stopping
+	- A regularization technique to prevent overfitting. Monitor validation loss during training—if it stops improving 
+	  (e.g., no decrease for 10 epochs), stop training early, even if more epochs are planned.
+D) Rapid Convergence
+	- When the loss decreases quickly in the early epochs, reaching a low value fast.
+E) NaN Loss Observed
+	- When the loss becomes "Not a Number" (NaN) during training—training fails.
+	- Reason:- learning rate too high, Bad data etc.
+F) Batch Size
+	- The number of training examples used in one forward/backward pass (mini-batch). Common values: 32, 64, 128.
+	
+	
+	
+	
+	
+	
+	
+						Model Performance
+						
+						
+* All Uses Confusion matrix.
+* Increased value of each(Precision, Recall, and F1 score) is good indication.
+A) Precision
+	- What it measures: Of all the instances the model predicted as positive, how many were actually positive?
+	- Precision = TP / TP + FP
+B) Recall
+	- What it measures: Of all the actual positive instances, how many did the model correctly identify?
+	- Recall = TP  / TP + FN 
+C) F1 score
+	- What it measures: A single score that balances precision and recall.
+	- F1 score = P * R / P + R
+D) Support
+	- how many real instances belong to that class.
+* Facts
+	- Minor
+		- Since every sample is Minor, and every prediction is Minor:
+			- Precision = 1.0
+			- Recall = 1.0
+			- F1-score = 1.0
+			- Support = 9001(remember there is only 9001 test records and all belongs to Minor)
+	- PDO and Serious
+		- These classes do not exist in the dataset.
+			- Support = 0
+				- There are no true positives, false positives, or false negatives
+			          Because of this:
+					- Precision = 0.0
+					- Recall = 0.0
+					- F1-score = 0.0
+* Macro average:	
+	- Macro average = simple average of metrics across all classes, regardless of how many samples each class has.
+	- | Class   | Precision | Recall | F1  |
+	  | ------- | --------- | ------ | --- |
+	  | Minor   | 1.0       | 1.0    | 1.0 |
+	  | PDO     | 0.0       | 0.0    | 0.0 |
+	  | Serious | 0.0       | 0.0    | 0.0 |
+	- Now average them:
+		- Macro Precision=1+0+0/3=0.3333
+		- Macro Recall=1+0+0/3=0.3333
+		- Macro F1=1+0+0/3=0.3333
+	- Important:
+		- As we all know macro-average punishes missing classes.
+			- Accuracy only cares about overall correctness
+			- Macro-average cares about performance on every class equally
+

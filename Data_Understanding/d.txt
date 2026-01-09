@@ -1,0 +1,55 @@
+Identify the Target Variable
+
+The target variable in this dataset is Accident Type, which represents the severity of traffic accidents.
+
+Count of Instances per Class
+
+The raw values of the target variable contained multiple inconsistent labels (e.g., PDO, Pdo, pdo, P.D.O, Fatal, etc.). These were cleaned and consolidated into three final classes.
+
+Final class distribution after cleaning:
+
+Class	Instances	Percentage
+Minor	38,013	63.35%
+PDO	15,767	26.28%
+Serious	6,224	10.37%
+Total	60,004	100%
+Visualization of Class Distribution
+
+A bar chart was plotted using Python to visualize the distribution of the three target classes.
+
+(Add sentence like: “The class distribution was visualized using a bar chart generated in Python.”)
+
+The visualization shows a clear class imbalance, with the Minor class dominating the dataset, while Serious accidents are underrepresented.
+
+Proposed Preprocessing Solutions
+
+Target Cleaning
+
+Convert all values to lowercase and strip whitespace
+
+Map all PDO variants (pdo, p.d.o, pod, property damage only) → PDO
+
+Merge Fatal into Serious
+
+Replace missing values (NaN) with Minor (mode)
+
+Encoding for Neural Network
+
+Recommended: One-Hot Encoding
+→ Minor = [1,0,0], PDO = [0,1,0], Serious = [0,0,1]
+
+This avoids imposing an ordinal relationship between classes
+
+Handling Class Imbalance
+
+The dataset is imbalanced (Minor ≈ 63%, Serious ≈ 10%)
+
+Recommended solution:
+
+Use class_weight='balanced' during neural network training
+
+Alternative options:
+
+Oversampling minority class (e.g., SMOTE)
+
+Undersampling majority class (not preferred due to data loss)

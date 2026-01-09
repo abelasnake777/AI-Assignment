@@ -1,0 +1,35 @@
+Observation:
+
+The model predicts all samples as “Minor”, which leads to 100% accuracy because only Minor samples were in the test set (or due to class imbalance).
+
+Macro-averaged metrics are low because classes PDO and Serious are absent or never predicted.
+
+This indicates a severe class imbalance or dataset issue, not that the model is genuinely perfect.
+
+
+2. Possible Issues
+
+Dataset Imbalance:
+
+Support for PDO and Serious is 0 → either your test set has no examples of these classes, or the preprocessing removed them.
+
+This explains why recall/precision for these classes is 0.
+
+Overfitting / Limited Training:
+
+If the model was trained mostly on “Minor” class samples, it learned to predict Minor for everything.
+
+GPU Not Used:
+
+Logs show CUDA errors → model ran on CPU only.
+
+Might slow down training, but doesn’t affect correctness.
+
+
+
+If multiple models or architectures were trained, you could compare:
+
+Model / Architecture	Accuracy	Macro F1	Observations
+Current CNN / Dense	1.0	0.3333	Only predicts Minor; high accuracy is misleading due to class imbalance.
+Smaller network	?	?	Could reduce overfitting but same class imbalance issue remains.
+With class weighting	?	?	Helps improve precision/recall for underrepresented classes.

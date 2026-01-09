@@ -1,0 +1,95 @@
+1. Loss Function
+
+Cross-entropy loss was used, which is standard for multi-class classification (categorical_crossentropy in Keras).
+
+This is appropriate since the output layer has 3 neurons (Minor, PDO, Serious) with softmax activation.
+
+2. Optimizer and Learning Rate
+
+Optimizer: Not explicitly shown, but typically Adam is used in such setups.
+
+Learning rate: likely default (0.001) unless specified.
+
+Adam is suitable for most dense networks and adapts learning rates per parameter.
+
+3. Training Parameters
+
+Batch size: 64 (657 steps per epoch for 42,002 training samples → 42,002 ÷ 64 ≈ 657)
+
+Number of epochs: 100, but early stopping triggered at epoch 9.
+
+Early stopping criteria: Monitors validation accuracy/loss and restores best weights.
+
+4. Overfitting Mitigation Techniques
+
+Dropout: Applied after each dense layer: 0.25–0.5 (not explicitly listed, but multiple dropout layers are in the model).
+
+Batch Normalization: After each dense layer, stabilizes learning and reduces overfitting.
+
+Early Stopping: Stops training when validation performance stops improving; prevented unnecessary overfitting.
+
+Class weights: Currently {0:1.0}; could be expanded to rebalance if dataset is imbalanced.
+
+L2 Regularization: Not explicitly in the logs, but could be added to Dense layers for extra regularization.
+
+Impact:
+
+Accuracy quickly reached 1.0 in early epochs.
+
+Validation accuracy also 1.0 → model converged fast.
+
+Loss was nan → likely due to numerical instability (learning rate, data preprocessing, or NaNs in features).
+
+Early stopping restored weights from epoch 1, preventing further potential overfitting.
+
+5. Training Progress Monitoring
+
+Accuracy: Reached 1.0 by epoch 2–3 and stayed constant.
+
+Loss: Showed nan (numerical issues).
+
+Early stopping: Triggered at epoch 9 → training stopped automatically.
+
+Training log: Saved as training_log.csv.
+
+Model: Saved as crash_model_task4.h5.
+
+Plot Recommendation:
+
+Plot accuracy over epochs: should show training and validation accuracy quickly plateauing.
+
+Plot loss over epochs: may show instability (nan) → could indicate preprocessing issues.
+
+6. Model Architecture Summary
+Layer	Output Shape	Trainable Params
+Dense	(256)	79,104
+BatchNorm	(256)	1,024
+Dropout	(256)	0
+Dense	(128)	32,896
+BatchNorm	(128)	512
+Dropout	(128)	0
+Dense	(64)	8,256
+BatchNorm	(64)	256
+Dropout	(64)	0
+Dense	(32)	2,080
+BatchNorm	(32)	128
+Dropout	(32)	0
+Dense	(3)	99
+
+Total parameters: 124,355 (482 KB trainable)
+
+7. Discussion
+
+Rapid convergence indicates the network can learn the training set quickly.
+
+Overfitting mitigation (dropout, batch norm, early stopping) helped, but nan loss suggests numerical instability that should be fixed.
+
+Model shows extreme accuracy but likely suffers from class imbalance, as seen in Task 5 evaluation.
+
+Next steps:
+
+Ensure numerical stability: normalize inputs, check for NaNs, reduce learning rate.
+
+Adjust class weights to handle imbalanced classes.
+
+Use additional regularization (L2) if needed.

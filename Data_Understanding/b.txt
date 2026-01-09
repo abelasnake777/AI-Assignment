@@ -1,0 +1,112 @@
+1. Missing Values Analysis
+
+	Existence & Count
+	Missing values exist extensively in the dataset.
+
+	Total missing values: 945,906
+
+	52 out of 54 columns are affected.
+
+	Affected Columns
+
+	Some columns have 100% missing values, such as:
+
+	Region, Zone, Driving License, Exiting/entering, Contributory Action
+
+	Victim-related columns (Victim-2, Victim-3) have >90% missing
+
+	Moderate missing values appear in:
+
+	Numerical: Driver age, Driver experiance(years), Veh Year of Service
+
+	Categorical: Vehicle Type, Driver Education Level
+
+	Target column (Accident Type) has very few missing values (~0.04%).
+
+	Proposed Preprocessing Solutions
+
+	Drop columns with 100% missing values (no information content).
+
+	Drop highly sparse columns (>90% missing) such as Victim-2 and Victim-3 attributes.
+
+	Numerical features with moderate missing values:
+
+	Impute using median (robust to outliers).
+
+	Categorical features with moderate missing values:
+
+	Impute using mode (most frequent value).
+
+	Target variable missing values:
+
+	Drop affected rows or impute with the most frequent class.
+
+	Later steps:
+
+	Apply feature scaling (StandardScaler or RobustScaler) after imputation.
+
+2. Duplicate Rows Analysis
+
+Existence & Count
+
+Number of duplicate rows found: 0
+
+Conclusion
+
+No duplicate records are present.
+
+Proposed Preprocessing Solution
+
+No action required for duplicates.
+
+3. Anomalies and Unrealistic Values Analysis
+
+Detection Method
+
+Statistical analysis using summary statistics (min, max, mean).
+
+Identification of values outside realistic human or real-world ranges.
+
+Identified Unrealistic Values
+
+Driver age: max = 450
+
+Driver experiance(years): max = 410
+
+Veh Year of Service: max = 1110
+
+Victim-1 age: max = 5000
+
+Victim-2 age: max = 232
+
+Date: max = 2624 (invalid day)
+
+Estimated Property damage: extremely large outliers
+
+Possible Causes
+
+Data entry errors (extra zeros, typos)
+
+Lack of validation rules during data collection
+
+Unit or format inconsistencies
+
+Proposed Preprocessing Solutions
+
+Clip values to realistic ranges, e.g.:
+
+Driver age: 16–90
+
+Experience: 0–60
+
+Vehicle service years: 0–50
+
+Victim ages: 0–100
+
+Replace extreme values with NaN, then impute with median.
+
+Correct or transform date values (e.g., modulo or re-encoding).
+
+Apply log transformation or winsorization for highly skewed monetary values.
+
+Use RobustScaler to reduce sensitivity to remaining outliers.

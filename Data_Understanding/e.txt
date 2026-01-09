@@ -1,0 +1,103 @@
+e) Summary Statistics of Each Feature
+
+Summary statistics were computed for all features in the dataset to understand their central tendency, spread, range, and data quality before preprocessing.
+
+The dataset contains 60,004 records and 54 features, consisting of:
+
+21 numerical features
+
+32 categorical features
+
+All statistics were generated using Python scripts, and results were inspected via console output (no modification applied at this stage).
+
+Numerical Features – Summary Statistics
+
+For numerical features, the following statistics were calculated:
+
+Count
+
+Mean
+
+Standard deviation
+
+Minimum and maximum
+
+Quartiles (25%, 50%, 75%)
+
+Missing value count and percentage
+
+Key observations:
+
+Several numerical features show extreme ranges and outliers, for example:
+
+Driver age (max = 450)
+
+Veh Year of Service (max = 1110)
+
+Victim-1 age (max = 5000)
+
+Estimated Property damage (max = 32,000,000)
+
+Many numerical features are highly skewed, especially injury counts and property damage.
+
+Some features contain moderate missing values (e.g., vehicle year of service ≈ 21%, damage ≈ 14%).
+
+Proposed preprocessing solution (to be applied in Task 2):
+
+Impute missing numerical values using median
+
+Apply log1p transformation for highly skewed features
+
+Use RobustScaler to reduce the impact of outliers
+
+Categorical Features – Summary Statistics
+
+For categorical features, the following were analyzed:
+
+Total non-missing count
+
+Number of unique categories
+
+Most frequent (top) value
+
+Frequency of top value
+
+Missing value count and percentage
+
+Key observations:
+
+Several victim-related categorical features have extremely high missing rates:
+
+Victim-2 and Victim-3 related columns (>97% missing)
+
+Some categorical features have low cardinality (e.g., Driver Sex, Weather Condition)
+
+Others have moderate cardinality (e.g., Vehicle Type, Primary Collision Type)
+
+The target variable (Accident Type) contains inconsistent labels, which were addressed in part (d)
+
+Proposed preprocessing solution (to be applied in Task 2):
+
+Drop columns with 100% or near-100% missing values
+
+Impute remaining categorical features using mode
+
+Apply One-Hot Encoding for low-cardinality features
+
+Use embedding layers in the neural network for medium-cardinality features
+
+Columns Recommended for Removal
+
+Based on summary statistics and missingness:
+
+Driving License
+
+Region
+
+Zone
+
+Exiting/entering
+
+Contributory Action
+
+(All contain 100% missing values.)

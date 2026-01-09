@@ -1,0 +1,99 @@
+My tasks:
+
+1) Data Understanding (Exploratory Data Analysis or look & analyze, not modify.) :- use Jupyter and python
+	a) write something like(example) ==> Data Overview:
+		“The dataset was successfully loaded from an Excel file and contains 5,000 records and 12 columns, including 11 input 
+		features and 1 target variable representing crash severity with three classes. The features include a combination of numerical 
+		variables (e.g., speed, number of vehicles) and categorical variables (e.g., weather condition, road type). This mix of feature 
+		types indicates that encoding and feature scaling will be required before training a neural network.”
+			- Proposed preprocessing solution(eg:- you need to specify which technique should be used for encoding categorical variable that is also
+			suitable for neural networks.)
+	b) 3 things:
+		- Check if missing values exist
+			- Count them
+			- Identify which columns are affected
+			- Decide how you will treat them later
+				- Proposed preprocessing solution(eg:- we need normaliztion in this feature, or we need scaling for feature/column 2 etc.)
+		- Check for duplicate rows
+			- Report how many exist
+			- Decide whether to remove them later
+				- Proposed preprocessing solution(eg:- we need normaliztion in this feature, or we need scaling for feature/column 2 etc.)
+		- Anomalies
+			- Visually detect anomalies
+			- Identify unrealistic values
+			- Discuss possible causes
+			- Proposed preprocessing solution(eg:- we need normaliztion in this feature, or we need scaling for feature/column 2 etc.)
+	c) Explore feature distributions and relationships
+		- Feature distributions
+			1) Histograms(Plot(also visualize) histograms for only numerical features.)
+				- look for Very wide ranges → scaling needed(Proposed preprocessing solution)
+				- look for Skewed distributions → normalization helpful(Proposed preprocessing solution)
+				- look for Strange spikes → data quality issues(Proposed preprocessing solution)
+			2) Boxplots(Use boxplots(also visualize) to identify outliers.)
+				- What you look for
+					- Points far from box → anomalies
+					- Extremely large/small values
+				- Proposed preprocessing solution
+		- Feature Relationships
+			1) correlation(Compute(also visualize) correlation between numerical features.):
+				- Detect redundant features. Features that are weekly related to target
+				- Detect important features. Features that are strongly related to target
+				- Proposed preprocessing solution
+			2) Scatter Plots(Plot(also visualize) one feature vs another (or vs target)).
+				- Visualize patterns
+				- Detect clusters
+				- See class separation
+				- Proposed preprocessing solution
+	d) Analyze class distribution in the target variable
+		- Identify the target variable
+		- Count how many instances are in each class
+		- Visualize class distribution
+		- Proposed preprocessing solution
+	e) summary statistics of each feature.
+
+2) Data preparation(Data preprocessing) :- use Jupyter and python
+	- What to do or proposed solution(preprocessing solutions) will be directly applied to the data set.
+		- the code you used
+		- explanation of the each techniques and engineering choices.
+	- Optionally, create new features if relevant (feature engineering)
+	- Split the dataset into training, validation, and test sets (e.g., 70%-15%-15%)
+		- You need to split it randomly into three parts.
+		- example: if 60k rows then
+			- | Set                | Purpose                                                                | Size (approx)     |
+			  | ------------------ | ---------------------------------------------------------------------- | ----------------- |
+			  | **Training set**   | Used to **train the neural network**                                   | 70% → 42,000 rows |
+			  | **Validation set** | Used to **tune hyperparameters and check overfitting during training** | 15% → 9,000 rows  |
+			  | **Test set**       | Used to **evaluate final model performance**                           | 15% → 9,000 rows  |
+	- the final dataset( Cleaned and preprocessed dataset.)
+	
+3) Model design :- use Jupyter and python
+	- Architect a neural network suitable for the classification task:
+		- Specify the number of layers and neurons per layer.
+		- Choose activation functions (e.g., ReLU, Sigmoid, Softmax).
+		- Ensure the output layer aligns with the number of classes.
+		- finally:- Diagram or description of the network architecture
+	- Justify your design choices with respect to the dataset and classification problem.
+		- include things like:
+			- Why this number of hidden layers
+			- Why this number of neurons
+			- Why these activation functions
+			- Why this output configuration
+	- Optionally, explore multiple architectures and compare their complexity vs. performance.
+	- code defining the model: 
+		- this the part I show the code used to architects my neural architecture
+		- This code:
+			- Creates the model
+			- Defines layers
+			- Sets activation functions
+			- Specifies output structure
+			- It does not include training, fitting, or evaluation.
+			- using frameworks like TensorFlow/Keras, PyTorch etc.
+			
+4) Training Process :- use Jupyter and python
+	- 
+	
+5) Evaluation :- use Jupyter and python
+	- 
+
+6) Interpretation and Reporting
+	- 

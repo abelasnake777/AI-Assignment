@@ -1,0 +1,5 @@
+Class,Precision,Recall,F1-Score,Support
+Minor,1.0000,1.0000,1.0000,9001
+PDO,0.0000,0.0000,0.0000,0
+Serious,0.0000,0.0000,0.0000,0
+Macro,0.3333,0.3333,0.3333,9001

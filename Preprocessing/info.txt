@@ -1,0 +1,154 @@
+1) Dataset Split (Train / Validation / Test)
+
+The fully preprocessed dataset contains 60,004 instances and 311 features.
+To ensure unbiased model evaluation, the data is randomly shuffled and split into three disjoint subsets:
+
+Set	Purpose	Percentage	Approx. Size
+Training set	Train the neural network weights	70%	~42,000 rows
+Validation set	Tune hyperparameters & monitor overfitting	15%	~9,000 rows
+Test set	Final unbiased evaluation	15%	~9,000 rows
+
+Important note:
+
+The split is random, not sequential (❌ not “first 40k rows”).
+
+Random splitting ensures all classes and patterns are fairly represented in each subset.
+
+2) Newly Created (Engineered) Features
+
+The following new features were engineered to improve model learning:
+
+Age Bin
+
+Created by grouping driver age into bins (e.g., Young, Adult, Middle-aged, Senior)
+
+Treated as categorical (nominal) and one-hot encoded
+
+Helps the neural network capture non-linear age effects
+
+Severity-related composite features
+
+Injury counts and damage-related features transformed using log1p
+
+Helps stabilize extreme values and skewed distributions
+
+Clean Target Variables
+
+Original accident labels normalized into 3 final classes:
+
+Minor
+
+PDO
+
+Serious (includes Fatal)
+
+Encoded as one-hot columns:
+
+Target_Minor
+
+Target_PDO
+
+Target_Serious
+
+3) Explanation of Preprocessing Techniques & Engineering Choices
+a) Dropping Columns
+
+Removed columns with:
+
+Very high missing rates
+
+No predictive value (IDs, redundant text fields)
+
+Purpose: reduce noise and dimensionality
+
+b) Target Cleaning
+
+Standardized inconsistent labels:
+
+pdo, P.D.O, property damage only → PDO
+
+Fatal → Serious
+
+Missing or invalid targets filled with mode (Minor)
+
+✔ Ensures clean, consistent classification labels
+
+c) Handling Anomalies (Clipping)
+
+Extreme numeric values clipped to realistic upper bounds
+
+Prevents unrealistic values from dominating gradients
+
+d) Imputation
+
+Numerical features → median
+
+Categorical features → mode
+
+✔ Median is robust to outliers
+✔ Mode preserves most frequent category
+
+e) Transformation of Skewed Features
+
+Applied log1p() to:
+
+Property damage
+
+Injury counts
+
+Reduces heavy right-skew and stabilizes variance
+
+f) Scaling
+
+Used RobustScaler
+
+Scales using median and IQR
+
+Resistant to extreme outliers
+
+Essential due to:
+
+Very wide feature ranges
+
+Presence of heavy-tailed distributions
+
+g) Encoding Categorical Features
+
+All categorical features treated as nominal
+
+Used OneHotEncoder only
+
+handle_unknown='ignore' prevents runtime errors
+
+✔ Avoids false ordinal assumptions
+✔ Handles rare/unknown categories safely
+
+h) Feature Engineering Summary
+
+Engineered features improve:
+
+Non-linear pattern learning
+
+Numerical stability
+
+Class separability
+
+4) Metadata Summary (Preprocessed Dataset)
+
+Final preprocessed file: preprocessed_crash_data.csv
+
+Property	Value
+Total instances	60,004
+Total features	311
+Numerical (scaled)	308 float64 columns
+Target columns	3 boolean (one-hot)
+Missing values	None
+Ready for NN	✅ Yes
+
+Target Encoding:
+
+Target_Minor
+
+Target_PDO
+
+Target_Serious

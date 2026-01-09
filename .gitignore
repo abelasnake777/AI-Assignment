@@ -1,0 +1,6 @@
+# Python virtual environment
+Model_Design/my_tf_env/
+
+# Python cache
+Model_Design/__pycache__/
+
